@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TQ Portfolio v2.0</title>
+<meta name="description" content="Tim Quinn: photography, design, skateboard wheels, woodworking and apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&display=swap">
+<style>
+/* VOICE: quiet gallery; the photos speak, words are labels.
+   IDEA: a printed portfolio book; one heading per chapter, then the work.
+   PICTURE: every photo at its own natural shape, nothing cropped on phone.
+   COLOUR and TYPE: per-chapter grounds (paper, night, cream); Archivo, one heading size.
+   LAYOUT: plain scroll; two fixed layouts, phone (340px column) and desktop (1080px column) at 1180px. */
+:root{
+  --ink:#121211;--paper:#f4f2ee;--cream:#efe9df;--night:#0e0e0d;--soft:#8b8a85;
+  --col:340px;--pad:96px;--gap:12px;--h:28px;--head-gap:36px;
+  color-scheme:light;
+}
+@media (min-width:1180px){:root{--col:1080px;--pad:160px;--gap:24px;--h:40px;--head-gap:56px}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night)}
+body{margin:0;font:400 15px/1.55 "Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.col{width:var(--col);margin-inline:auto}
+.ch{padding-block:var(--pad)}
+.paper{background:var(--paper)}
+.night{background:var(--night);color:#ecebe6}
+.cream{background:var(--cream)}
+.white{background:#ebebea}
+.h{font-size:var(--h);line-height:1.05;letter-spacing:-.025em;font-weight:500;margin:0 0 var(--head-gap)}
+.lab{font-size:12px;letter-spacing:.04em;color:var(--soft);margin-top:10px}
+.night .lab{color:#8f8e88}
+.rv{opacity:var(--v,1);transform:translateY(calc((1 - var(--v,1)) * 24px))}
+
+/* nav */
+.top{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);mix-blend-mode:difference;color:#fff;pointer-events:none}
+.top .col{display:flex;justify-content:space-between;align-items:center;height:56px}
+.top a{pointer-events:auto;text-decoration:none}
+.mark{font-weight:500;font-size:15px}
+.nav{display:flex;gap:16px;font-size:12px}
+.nav a{opacity:.55}
+.nav a.on{opacity:1}
+
+/* hero */
+.hero{background:#000;color:#fff;position:relative}
+.hero img{width:100%}
+.hero .name{font-size:56px;line-height:.95;letter-spacing:-.04em;font-weight:500;margin:0}
+@media (max-width:1179px){
+  .hero{min-height:680px;display:flex;flex-direction:column;justify-content:center;gap:40px;padding-top:56px}
+  .hero .name{width:var(--col);margin-inline:auto}
+}
+@media (min-width:1180px){
+  .hero{height:100vh;min-height:720px;overflow:hidden}
+  .hero img{position:absolute;inset:0;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0))}
+  .hero .name{position:absolute;z-index:2;left:50%;bottom:64px;transform:translateX(-50%);width:var(--col);font-size:120px}
+}
+
+/* photography: two-column grid, every photo at its natural shape */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-items:start}
+@media (min-width:1180px){.grid{gap:24px}}
+.grid button{all:unset;display:block;cursor:zoom-in}
+.grid .full{grid-column:1 / -1}
+.grid img{width:100%;height:auto}
+.grid button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:40;background:rgba(10,10,9,.94);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto}
+
+/* design */
+.acc-row{display:flex;flex-direction:column;gap:32px}
+.acc{all:unset;display:block}
+.acc img{width:100%;height:auto}
+.acc-name{display:none}
+@media (min-width:1180px){
+  .acc-row{flex-direction:row;gap:8px;height:520px}
+  .acc{position:relative;flex:none;width:72px;height:520px;overflow:hidden;cursor:pointer;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .acc.on{width:min(calc(520px * var(--ar)),760px)}
+  .acc img{position:absolute;inset:0;height:100%;object-fit:cover;filter:grayscale(1);opacity:.5;transition:filter .5s,opacity .5s}
+  .acc.on img{filter:none;opacity:1}
+  .acc .lab{display:none}
+  .acc-name{display:block}
+}
+.web{display:flex;flex-direction:column;align-items:center;margin-top:var(--pad)}
+.phone{width:240px;border-radius:32px;padding:9px;background:#1f1f1d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone video{width:100%;aspect-ratio:480/816;border-radius:24px;background:#000}
+@media (min-width:1180px){.phone{width:280px}}
+
+/* MFG: modeled on 1.0 */
+.grain{position:relative}
+.grain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -6.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain>*{position:relative}
+.m img,.m video{width:100%;height:auto}
+.fin{display:grid;grid-template-columns:1fr;gap:var(--gap)}
+@media (min-width:1180px){.fin{grid-template-columns:repeat(3,1fr)}}
+.steps{display:grid;gap:64px;margin-top:var(--pad)}
+.step .lab{margin:0 0 12px}
+.step video{display:block;background:#161615}
+.step .tall{width:240px;margin-inline:auto}
+.step .two{display:grid;grid-template-columns:1fr;gap:var(--gap)}
+@media (min-width:1180px){
+  .steps{gap:104px}
+  .step{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:end}
+  .step:nth-child(even){grid-template-columns:2fr 1fr}
+  .step:nth-child(even) .lab{order:2;text-align:right}
+  .step .lab{margin:0}
+  .step .crop{aspect-ratio:3/2;object-fit:cover}
+  .step .tall{width:100%}
+  .step .tall.keep{width:440px;aspect-ratio:3/4;object-fit:cover;margin-inline:auto}
+  .step.wide{grid-template-columns:1fr}
+  .step.wide .lab{order:0;text-align:left}
+  .step.wide .two{grid-template-columns:1fr 1fr}
+}
+.by{margin-top:var(--pad)}
+.life{display:grid;grid-template-columns:1fr;gap:var(--gap);margin-top:var(--gap)}
+@media (min-width:1180px){
+  .life{grid-template-columns:repeat(12,1fr);row-gap:56px;margin-top:56px}
+  .life img{grid-column:span 6}
+  .life .full{grid-column:1 / -1}
+  .life .mid{grid-column:3 / 11}
+}
+.mold{margin-top:var(--pad)}
+.alch{display:flex;align-items:center;gap:16px;width:min(100%,520px);margin:96px auto 0;color:#86857f}
+.alch span{flex:1;height:1px}
+.alch span:first-child{background:linear-gradient(90deg,transparent,#86857f)}
+.alch span:last-child{background:linear-gradient(90deg,#86857f,transparent)}
+.flame{width:min(100%,440px);margin:28px auto 0}
+
+/* workshop: five photos */
+.wk{display:grid;grid-template-columns:1fr;gap:var(--gap)}
+.wk img{width:100%;height:auto}
+@media (min-width:1180px){.wk{grid-template-columns:1fr 1fr}.wk .full{grid-column:1 / -1}}
+
+/* AI */
+.apps{display:grid;grid-template-columns:1fr;gap:56px}
+@media (min-width:1180px){.apps{grid-template-columns:repeat(3,1fr);gap:var(--gap)}}
+.app{text-decoration:none;display:block}
+.art{aspect-ratio:4/3;background:#e8e6e1;display:flex;align-items:center;justify-content:center;padding:20px}
+.art img{max-width:100%;max-height:100%;width:auto;height:auto}
+.art.px img{image-rendering:pixelated}
+.app b{display:block;font-weight:500;font-size:18px;letter-spacing:-.015em;margin-top:18px}
+.app p{margin:8px 0 12px;color:#5e5d58;font-size:14px}
+.app span{font-size:12px;letter-spacing:.04em}
+.app:hover b{text-decoration:underline;text-underline-offset:4px}
+
+/* end */
+.end{padding-block:var(--pad) 40px}
+.word{font-size:64px;line-height:.9;letter-spacing:-.045em;font-weight:500;margin:0 0 56px}
+@media (min-width:1180px){.word{font-size:168px}}
+.foot{display:flex;justify-content:space-between;font-size:12px;color:#8f8e88;padding-bottom:env(safe-area-inset-bottom,0px)}
+.foot a{text-decoration:none;color:#ecebe6}
+
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.acc,.acc img{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="col">
+    <a href="#top" class="mark">TQ</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#photo">Photo</a><a href="#design">Design</a><a href="#mfg">MFG</a><a href="#workshop">Workshop</a><a href="#ai">AI</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-label="Tim Quinn">
+    <img src="../photos/p07.jpg" alt="Lantern-lit street in Osaka at night">
+    <h1 class="name">Tim Quinn</h1>
+  </section>
+
+  <section class="ch paper" id="photo" data-nav>
+    <div class="col">
+      <h2 class="h">Photography</h2>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="ch white" id="design" data-nav>
+    <div class="col">
+      <h2 class="h">Design</h2>
+      <div class="acc-row" id="acc">
+        <button type="button" class="acc on rv" style="--ar:.666" data-n="SF Pendants, Off Top"><img src="../offtop/b1.jpg" alt="Off Top SF pendants"><div class="lab">SF Pendants, Off Top</div></button>
+        <button type="button" class="acc rv" style="--ar:1.778" data-n="Embroidered Hats, Off Top"><img src="../offtop/cap1.jpg" alt="Off Top embroidered hats" loading="lazy"><div class="lab">Embroidered Hats, Off Top</div></button>
+        <button type="button" class="acc rv" style="--ar:1.309" data-n="Keep Pushin, Off Top"><img src="../offtop/kp2.jpg" alt="Keep Pushin long sleeve" loading="lazy"><div class="lab">Keep Pushin, Off Top</div></button>
+        <button type="button" class="acc rv" style="--ar:.972" data-n="Muni Design, Cookies SF"><img src="../design/e02.jpg" alt="Cookies SF Muni design" loading="lazy"><div class="lab">Muni Design, Cookies SF</div></button>
+        <button type="button" class="acc rv" style="--ar:1.423" data-n="Beanies, Off Top"><img src="../offtop/bn1.jpg" alt="Off Top beanies with woven labels" loading="lazy"><div class="lab">Beanies, Off Top</div></button>
+      </div>
+      <div class="lab acc-name" id="accName">SF Pendants, Off Top</div>
+      <div class="web rv">
+        <div class="phone"><video src="../design/sfweb.mp4" poster="../design/sfweb.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Scrolling through the Sticker Farmer website"></video></div>
+        <div class="lab">Sticker Farmer website</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch night grain" id="mfg" data-nav>
+    <div class="col m">
+      <h2 class="h">MFG</h2>
+      <div class="fin">
+        <img class="rv" src="../nfg/z3.jpg" alt="Drop 54 wheel" loading="lazy">
+        <img class="rv" src="../nfg/z1.jpg" alt="V 54 wheel" loading="lazy">
+        <img class="rv" src="../nfg/z4.jpg" alt="Wheel profile" loading="lazy">
+      </div>
+      <div class="steps">
+        <div class="step rv"><div class="lab">Pour</div><video class="crop tall" src="../nfg/pour.mp4" poster="../nfg/pour.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Pouring urethane"></video></div>
+        <div class="step rv"><div class="lab">Bake</div><img class="crop" src="../nfg/x3.jpg" alt="Pulling a batch from the oven" loading="lazy"></div>
+        <div class="step rv"><div class="lab">Shape</div><video class="crop tall" src="../nfg/lathe.mp4" poster="../nfg/lathe.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Shaping a wheel on the lathe"></video></div>
+        <div class="step rv"><div class="lab">Print</div><img class="crop" src="../nfg/f2.jpg" alt="Printed wheels on a tray" loading="lazy"></div>
+        <div class="step rv"><div class="lab"></div><video class="tall keep" src="../nfg/printv.mp4" poster="../nfg/printv.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Printing a wheel"></video></div>
+        <div class="step wide rv"><div class="lab">Rack &amp; Pack</div><div class="two"><img src="../nfg/k1.jpg" alt="Racking wheels" loading="lazy"><img src="../nfg/n10.jpg" alt="Shrink-wrapped set of four" loading="lazy"></div></div>
+      </div>
+      <div class="lab by">Photography by Tim Quinn</div>
+      <img class="rv" src="../nfg/x1.jpg" alt="Kickflip in the shop" loading="lazy" style="margin-top:12px">
+      <div class="life">
+        <img class="rv" src="../nfg/w1.jpg" alt="Building a DIY spot" loading="lazy">
+        <img class="rv" src="../nfg/n06.jpg" alt="54mm on the truck" loading="lazy">
+        <img class="rv full" src="../nfg/c1.jpg" alt="The pour crew" loading="lazy">
+        <img class="rv" src="../nfg/w2.jpg" alt="In the bag" loading="lazy">
+        <img class="rv" src="../nfg/x5.jpg" alt="Fresh off the rack" loading="lazy">
+        <img class="rv mid" src="../nfg/x4.jpg" alt="Fresh set" loading="lazy">
+        <img class="rv" src="../nfg/n01.jpg" alt="Wrapped sets" loading="lazy">
+        <img class="rv" src="../nfg/n02.jpg" alt="Retail packs" loading="lazy">
+      </div>
+      <img class="mold rv" src="../nfg/m1.jpg" alt="Engraving a mold" loading="lazy">
+      <div class="alch" aria-hidden="true"><span></span><svg viewBox="0 0 20 18" width="14" height="13"><path d="M10 1.5 18.5 16.5H1.5Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span></span></div>
+      <video class="flame" src="../nfg/torch.mp4" poster="../nfg/torch.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Torching wheel edges"></video>
+    </div>
+  </section>
+
+  <section class="ch cream" id="workshop" data-nav>
+    <div class="col">
+      <h2 class="h">OT Workshop</h2>
+      <div class="wk">
+        <img class="rv full" src="../wk/p1.jpg" alt="Coaster pair in afternoon light" loading="lazy">
+        <img class="rv" src="../wk/c1.jpg" alt="Fanned blanks" loading="lazy">
+        <img class="rv" src="../wk/n4.jpg" alt="Yellow and black coaster in the light" loading="lazy">
+        <img class="rv" src="../wk/m1.jpg" alt="Dyed maple layers, close up" loading="lazy">
+        <img class="rv" src="../wk/sh2.jpg" alt="Shavings" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="ch paper" id="ai" data-nav>
+    <div class="col">
+      <h2 class="h">AI</h2>
+      <div class="apps">
+        <a class="app rv" href="https://timqsf.github.io/meal/index.html" target="_blank" rel="noopener">
+          <div class="art"><img src="../ai/meal.jpg" alt="Meal Pix" loading="lazy"></div>
+          <b>Meal Pix</b><p>An organized meal planner. Plan your weekly meals, customize meals with ingredient lists, and use them to automatically list the ingredients to easily shop for.</p><span>Open ↗</span>
+        </a>
+        <a class="app rv" href="https://timqsf.github.io/game2/index.html" target="_blank" rel="noopener">
+          <div class="art px"><img src="../ai/atlas.png" alt="Salta Shift" loading="lazy"></div>
+          <b>Salta Shift</b><p>A pixel art style game set inside a skateboard shop. Help customers, restock the items and see what it’s like to work a retail shift.</p><span>Play ↗</span>
+        </a>
+        <a class="app rv" href="https://timqsf.github.io/game/index.html" target="_blank" rel="noopener">
+          <div class="art"><img src="../ai/ops.jpg" alt="Night Shift Ops" loading="lazy"></div>
+          <b>Night Shift Ops</b><p>A 3D block style browser game built to simulate an Operations Analyst role. Walk the ops floor, work the queue, and run a full night shift.</p><span>Play ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="night end" aria-label="End">
+    <div class="col">
+      <p class="word">Tim Quinn</p>
+      <div class="foot"><span>© 2026</span><a href="#top">Back to top ↑</a></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const desk = () => innerWidth >= 1180;
+
+  // photography grid + viewer
+  const PH = [['p01',1],['p04'],['p15'],['s5'],['s1'],['p17'],['p13'],['p19'],['p02'],['s2'],['s6'],['p09'],['p14'],['p05'],['p06'],['p12'],['p08'],['p03'],['p18'],['s4',1]];
+  const grid = document.getElementById('grid');
+  grid.innerHTML = PH.map(([k, full]) => {
+    const sp = k[0] === 's';
+    return `<button type="button"${full ? ' class="full"' : ''} aria-label="View photo"><img class="rv" src="../${sp ? 'spain/' : 'photos/'}${k}.jpg" alt="Photograph, ${sp ? 'Spain' : 'Japan'}" loading="lazy"></button>`;
+  }).join('');
+  const lb = document.createElement('div');
+  lb.className = 'lb'; lb.hidden = true; lb.innerHTML = '<img alt="">';
+  document.body.appendChild(lb);
+  const lbImg = lb.firstChild, gbtns = [...grid.children];
+  let li = 0;
+  const show = i => { li = (i + gbtns.length) % gbtns.length; const im = gbtns[li].firstChild; lbImg.src = im.src; lbImg.alt = im.alt; lb.hidden = false; };
+  gbtns.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  lb.addEventListener('click', () => { lb.hidden = true; gbtns[li].focus(); });
+  addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') { lb.hidden = true; gbtns[li].focus(); }
+    if (e.key === 'ArrowRight') show(li + 1);
+    if (e.key === 'ArrowLeft') show(li - 1);
+  });
+
+  // design panels (desktop expands one at a time)
+  const accs = [...document.querySelectorAll('.acc')], accName = document.getElementById('accName');
+  accs.forEach(a => {
+    const on = () => { accs.forEach(x => x.classList.toggle('on', x === a)); accName.textContent = a.dataset.n; };
+    a.addEventListener('click', on);
+    a.addEventListener('focus', on);
+    a.addEventListener('mouseenter', () => { if (desk()) on(); });
+  });
+
+  // scroll-linked motion: gentle fade-up, nav state
+  const rvs = [...document.querySelectorAll('.rv')];
+  const secs = [...document.querySelectorAll('[data-nav]')];
+  const navs = [...document.querySelectorAll('.nav a')];
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const frame = () => {
+    const vh = innerHeight;
+    if (!reduce) {
+      rvs.forEach(el => { const t = el.getBoundingClientRect().top; el.style.setProperty('--v', clamp((vh - t) / (vh * .22)).toFixed(3)); });
+    }
+    let active = null;
+    secs.forEach(s => { if (s.getBoundingClientRect().top <= vh * .4) active = s.id; });
+    navs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + active));
+  };
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; frame(); }); } }, { passive: true });
+  addEventListener('resize', frame);
+  frame();
+}
+</script>
+</body>
+</html>
