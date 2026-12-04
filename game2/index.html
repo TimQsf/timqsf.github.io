@@ -2374,10 +2374,10 @@ function drawStockTags(){const now=performance.now();drawFridge();
 /* ---------- bonus level: break run to the corner store ---------- */
 const BR={},GROUND=150,STREET=178,PX=52;
 function breakOffer(next){
-  overlay.innerHTML=`<h2>BREAK <span>TIME?</span></h2><p>Perfect 5.0 day. You earned a skate down the block to the corner store before Day ${next}.</p>
-    <div class="levels"><button class="go" id="offerGo">STREET RUN</button><button class="go" id="offerSchool">SCHOOLYARD SESSION</button><button class="go alt" id="offerSkip">SKIP · START DAY ${next}</button></div>`;
+  overlay.innerHTML=`<h2>BREAK <span>TIME?</span></h2><p>Perfect 5.0 day. You earned a break before Day ${next}. Street run or schoolyard session, luck of the draw.</p>
+    <div class="levels"><button class="go" id="offerGo">GO ON A BREAK</button><button class="go alt" id="offerSkip">SKIP · START DAY ${next}</button></div>`;
   overlay.hidden=false;
-  $('offerGo').addEventListener('click',()=>startBreak(next,'street'));if($('offerSchool'))$('offerSchool').addEventListener('click',()=>startBreak(next,'school'));$('offerSkip').addEventListener('click',()=>startShift(next));
+  $('offerGo').addEventListener('click',()=>startBreak(next,Math.random()<.5?'street':'school'));$('offerSkip').addEventListener('click',()=>startShift(next));
 }
 function startBreak(next,mode){
   ensureAudio();mode=mode||'street';if(mode==='school')return startSchool(next);const school=false;
@@ -2867,8 +2867,16 @@ function readDone(){try{return localStorage.getItem('atlas-shift-done')==='1';}c
 function readUnlocked(){try{return Math.max(1,Math.min(LEVELS.length,+localStorage.getItem('atlas-shift-unlocked')||1));}catch(_){return 1;}}
 function writeUnlocked(v){try{localStorage.setItem('atlas-shift-unlocked',String(v));}catch(_){}}
 function readDev(){try{return localStorage.getItem('atlas-shift-dev')==='1';}catch(_){return false;}}
+function devCode(){
+  overlay.innerHTML=`<h2>DEV <span>MODE</span></h2><p>Enter passcode</p>
+    <input id="devPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="font:inherit;font-size:20px;letter-spacing:8px;text-align:center;width:120px;padding:6px;margin:6px auto;display:block;background:#0b0c0f;color:#f4f1ea;border:2px solid #3a404c">
+    <p id="devErr" style="color:#ec5b52;min-height:1em"></p>
+    <div class="levels" style="flex-direction:row"><button class="go" id="devOk" style="flex:1;text-align:center">ENTER</button><button class="go alt" id="devCancel" style="text-align:center">CANCEL</button></div>`;
+  const inp=$('devPin'),ok=()=>{if(inp.value==='2099'){writeDev(true);renderTitle();}else{$('devErr').textContent='Wrong code.';inp.value='';inp.focus();sfx.bad&&sfx.bad();}};
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')ok();if(e.key==='Escape')renderTitle();});
+  $('devOk').addEventListener('click',ok);$('devCancel').addEventListener('click',()=>renderTitle());setTimeout(()=>inp.focus(),30);}
 function writeDev(v){try{localStorage.setItem('atlas-shift-dev',v?'1':'0');}catch(_){}}
-const GAME_VERSION='v79';
+const GAME_VERSION='v80';
 function ageOK(){try{return localStorage.getItem('atlas-shift-age');}catch(_){return null;}}
 function renderAgeGate(){
   overlay.innerHTML=`<h2>18<span>+</span></h2><p>Strong language, drinking and smoking.</p>
@@ -2885,7 +2893,7 @@ function renderTitle(){
     ${dev||done?'<button class="go alt" id="devBreak">BONUS: STREET RUN</button><button class="go alt" id="devSchool">BONUS: SCHOOLYARD</button>':''}
     <button class="go alt" id="loadTitle">LOAD SAVE</button>
     <button class="sv" id="devBtn" style="font-size:9px;padding:6px 10px">DEV MODE: ${dev?'ON · ALL DAYS OPEN':'OFF'}</button><p id="best"></p><p style="font-size:9px;opacity:.5;margin:2px 0 0">${GAME_VERSION}</p>`;
-  $('devBtn').addEventListener('click',()=>{writeDev(!dev);renderTitle();});
+  $('devBtn').addEventListener('click',()=>{if(dev){writeDev(false);return renderTitle();}devCode();});
   if($('devBreak'))$('devBreak').addEventListener('click',()=>startBreak(null,'street'));
   if($('devSchool'))$('devSchool').addEventListener('click',()=>startBreak(null,'school'));
   overlay.querySelectorAll('.lv').forEach(b=>b.addEventListener('click',()=>startShift(+b.dataset.l)));
@@ -3087,11 +3095,10 @@ function renderParty(){
 function powOffer(after){
   sfx.cash();setTimeout(()=>blip(1568,.25,'square',.05),180);
   overlay.innerHTML=`<div class="pow"><div class="pow-in"><span>POW!</span></div></div><h2>BONUS <span>UNLOCKED</span></h2>
-    <p>Perfect 5.0 day. Pick a break. You get one try.</p>
-    <div class="levels"><button class="go" id="powGo">STREET RUN · CORNER STORE</button><button class="go" id="powSchool">SCHOOLYARD SESSION</button><button class="go alt" id="powSkip">SKIP</button></div>`;
+    <p>Perfect 5.0 day. Street run or schoolyard session, luck of the draw. You get one try.</p>
+    <div class="levels" style="flex-direction:row"><button class="go" id="powGo" style="flex:1;text-align:center">GO ON A BREAK</button><button class="go alt" id="powSkip" style="text-align:center">SKIP</button></div>`;
   overlay.hidden=false;
-  $('powGo').addEventListener('click',()=>{afterBreak=after;startBreak(null,'street');});
-  $('powSchool').addEventListener('click',()=>{afterBreak=after;startBreak(null,'school');});
+  $('powGo').addEventListener('click',()=>{afterBreak=after;startBreak(null,Math.random()<.5?'street':'school');});
   $('powSkip').addEventListener('click',after);
 }
 function ensureAudio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(_){ac=null;}}
